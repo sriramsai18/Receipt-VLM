@@ -1,0 +1,6 @@
+# FastAPI service with the real model (install torch separately for your CUDA)
+-r serve.txt
+transformers>=4.51,<5
+peft>=0.15
+bitsandbytes>=0.45
+accelerate>=1.3

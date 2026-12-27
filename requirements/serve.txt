@@ -1,0 +1,6 @@
+# FastAPI service
+-r core.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pypdfium2>=4.20   # first page of PDF uploads

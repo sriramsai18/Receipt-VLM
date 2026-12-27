@@ -1,0 +1,2 @@
+{"file": "inv_001.jpg", "gold": {"vendor_name": "Sri Lakshmi Traders", "invoice_number": "SLT/2026/0412", "date": "2026-04-05", "currency": "INR", "subtotal": 10000, "tax": 1800, "total": 11800}}
+{"file": "inv_002.png", "gold": {"vendor_name": "Acme Cloud Pvt Ltd", "invoice_number": "INV-88213", "date": "2026-11-30", "currency": "INR", "line_items": [{"description": "Compute - standard", "quantity": 720, "unit_price": 4.5, "amount": 3240}], "subtotal": 3240, "tax": 583.2, "total": 3823.2}}

@@ -1,0 +1,13 @@
+[project]
+name = "invoice-extractor"
+version = "0.1.0"
+description = "Receipt and invoice extraction with a QLoRA-tuned Qwen2.5-VL-7B, a validated FastAPI service and a Gradio demo"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+include = ["extractor*", "api*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

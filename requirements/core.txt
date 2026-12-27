@@ -1,0 +1,4 @@
+# schema, parsing, metrics, review rules (no GPU needed)
+pydantic>=2.6,<3
+python-dateutil>=2.8
+pillow>=10.0

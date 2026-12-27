@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+results/
+data/*
+!data/invoices/
+data/invoices/*
+!data/invoices/README.md
+!data/invoices/labels.example.jsonl
+*.safetensors
+.env

@@ -1,0 +1,37 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements/dev.txt
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build CPU (mock) image
+        run: docker build --target mock -t invoice-extractor:mock .
+      - name: Smoke-test the API contract
+        run: |
+          docker run -d --name api -p 8000:8000 invoice-extractor:mock
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          python3 -c "from PIL import Image; Image.new('RGB',(400,800),'white').save('r.png')" || \
+            (pip install pillow && python3 -c "from PIL import Image; Image.new('RGB',(400,800),'white').save('r.png')")
+          curl -sf -F "file=@r.png;type=image/png" localhost:8000/v1/extract | tee out.json
+          python3 -c "import json; b=json.load(open('out.json')); assert b['schema_valid'] and b['data']['total']"
+      - name: Build GPU image (no push)
+        run: docker build --target gpu -t invoice-extractor:gpu .

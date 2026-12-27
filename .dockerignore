@@ -1,0 +1,9 @@
+.git
+.github
+dist
+data
+results
+kaggle
+tests
+**/__pycache__
+*.md
