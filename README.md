@@ -4,21 +4,17 @@ Finance teams still retype receipts and invoices into their systems. This projec
 **Qwen2.5-VL-7B** with **4-bit QLoRA on a single free Kaggle T4** to read a document image and return
 structured JSON. A **FastAPI** service validates every answer against a **Pydantic** schema and
 **flags the fields a person should check**. A **Gradio** demo turns an upload into JSON.
-
-| | zero-shot Qwen2.5-VL-7B | + QLoRA (this repo) |
-|---|---|---|
-| field micro-F1, exact (CORD + SROIE test) | **[X]** | **[Y]** |
-| field micro-F1, real invoices (unseen layout) | [..] | [..] |
-| schema-valid outputs (API) | [..] | **[..]%** |
-| p95 latency per document, T4 (API) | [..] | **[..] s** |
-
-*Fill these in from `results/report.md` and `results/api_benchmark.json` written by
-`kaggle/02_evaluate.ipynb`. Its last cell prints the two resume bullets with the numbers filled in.*
+| | **zero-shot Qwen2.5-VL-7B** | **+ QLoRA (`sriiram18/qwen25vl-7b-receipts-qlora`)** |
+| ----- | ----- | ----- |
+| field micro-F1, exact (CORD + SROIE test, *n* = 250) | **0.821** | **0.922** (`0.955` fuzzy text) |
+| CORD v2 F1 (exact, *n* = 100) | 0.829 | **0.948** |
+| SROIE 2019 F1 (exact, *n* = 150) | 0.806 | **0.880** |
+| schema-valid outputs (batch / live API) | 67.6% | **98.8%** (batch) / **97.0%** (API, *n* = 100) |
+| p50 / p95 latency per document, T4 (live API) | — | **16.36 s** / **36.14 s** (0 HTTP errors) |
 
 **Resume bullets**
-- Fine-tuned a 7B vision-language model with QLoRA on one T4, raising field-level F1 from 0.82 to 0.92.
-- Built a validated extraction API with 97.0% schema-valid outputs and 36.1 s p95 latency.
-
+- Fine-tuned a 7B vision-language model (`Qwen2.5-VL-7B-Instruct`) with 4-bit QLoRA on a single T4 GPU across 1,386 CORD and SROIE receipts, raising field-level exact micro-F1 from **0.82** to **0.92** (**0.95** on CORD, **0.96** fuzzy text F1).
+- Built a Pydantic-validated FastAPI + Gradio extraction service with per-token confidence review flags, achieving **97.0%** schema-valid outputs, **0** HTTP errors, and **16.4 s** p50 / **36.1 s** p95 end-to-end latency on a 4-bit T4.
 ---
 
 ## How it works
