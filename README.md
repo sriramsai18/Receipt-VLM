@@ -16,8 +16,8 @@ structured JSON. A **FastAPI** service validates every answer against a **Pydant
 `kaggle/02_evaluate.ipynb`. Its last cell prints the two resume bullets with the numbers filled in.*
 
 **Resume bullets**
-- Fine-tuned a 7B vision-language model with QLoRA on one T4, raising field-level F1 from [X] to [Y].
-- Built a validated extraction API with [X]% schema-valid outputs and [Y] s p95 latency.
+- Fine-tuned a 7B vision-language model with QLoRA on one T4, raising field-level F1 from 0.82 to 0.92.
+- Built a validated extraction API with 97.0% schema-valid outputs and 36.1 s p95 latency.
 
 ---
 
