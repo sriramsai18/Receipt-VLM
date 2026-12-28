@@ -72,6 +72,35 @@ collapsed). Line items are paired by description similarity and amount, then eac
 Text is reported **exact** (the headline number) and **fuzzy** (normalised edit similarity ≥ 0.8).
 Zero-shot and fine-tuned runs use the same production prompt and the same test set.
 
+### Evaluation Breakdown (*n* = 250 test documents)
+
+**Per-field F1 (exact), QLoRA:**
+
+| field | Precision | Recall | F1 |
+| ----- | ----- | ----- | ----- |
+| `line_items.quantity` | 1.000 | 0.977 | **0.989** |
+| `line_items.amount` | 0.949 | 0.988 | **0.968** |
+| `date` | 0.967 | 0.967 | **0.967** |
+| `subtotal` | 0.929 | 1.000 | **0.963** |
+| `line_items.unit_price` | 0.969 | 0.940 | **0.955** |
+| `total` | 0.947 | 0.955 | **0.951** |
+| `tax` | 0.929 | 0.951 | **0.940** |
+| `vendor_name` | 0.913 | 0.913 | **0.913** |
+| `line_items.description` | 0.878 | 0.892 | **0.885** |
+| `vendor_address` | 0.693 | 0.693 | **0.693** |
+
+**Review flags vs. wrong fields, QLoRA (scalar fields with a value):**
+
+| confidence threshold | fields flagged | wrong fields caught | flag precision |
+| ----- | ----- | ----- | ----- |
+| 0.50 | 2.1% | 15.2% | 29.4% |
+| 0.60 | 5.6% | 18.2% | 13.3% |
+| 0.70 | 9.6% | 45.5% | 19.2% |
+| 0.80 *(default)* | 12.5% | 54.5% | 17.8% |
+| 0.90 | 19.0% | 69.7% | 14.9% |
+| 0.95 | 23.7% | 75.8% | 13.0% |
+
+
 ## Train and evaluate on Kaggle
 
 1. Push this repo to GitHub (keep it public, or adjust the `git clone` in the notebooks).
